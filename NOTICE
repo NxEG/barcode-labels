@@ -1,0 +1,29 @@
+ملصقات باركود — Barcode Labels
+Copyright (c) 2026 NxEG
+
+هذا التطبيق مبنى على مشروع مفتوح المصدر، وبيستخدم مكتبات مفتوحة. الاستنادات:
+
+1) Barcode Label Generator — الأساس اللى اتبنى عليه التطبيق
+   المصدر: https://github.com/ZelkeyZZ/barcode-label-generator
+   الترخيص: MIT License, Copyright (c) 2026 Zelkey
+   اللى اتغيّر: واجهة عربية RTL من الأول، مقاسات ملصقات متعددة، ترقيم/تحقق
+   باركود EAN-13 وEAN-8 وCODE128، استيراد CSV بأعمدة عربية، صفحات A4
+   متعددة، طباعة CSS بدون مكتبات، شيل html2canvas والكود اللى مش مستخدم،
+   وتخزين محلى. النص الكامل للترخيص فى licenses.html.
+
+2) JsBarcode 3.11.5 — رسم الباركود
+   المصدر: https://github.com/lindell/JsBarcode
+   الترخيص: MIT License, Copyright (c) 2016 Johan Lindell
+   الملف: vendor/jsbarcode.min.js (نسخة كما هى من npm، بدون تعديل)
+
+3) PapaParse 5.3.2 — قراءة ملفات CSV
+   المصدر: https://github.com/mholt/PapaParse
+   الترخيص: MIT License, Copyright (c) 2015 Matthew Holt
+   الملف: vendor/papaparse.min.js (نسخة كما هى من npm، بدون تعديل)
+
+4) خط Cairo
+   المصدر: https://github.com/google/fonts/tree/main/ofl/cairo
+   الترخيص: SIL Open Font License 1.1 — النص الكامل فى fonts/OFL.txt
+   الملفات: fonts/cairo-400.woff2, fonts/cairo-600.woff2, fonts/cairo-700.woff2
+
+كل الملفات اللى فوق مضمومة محليًا: التطبيق بيشتغل بدون أى طلب خارجى.

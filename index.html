@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملصقات باركود — مولّد ملصقات أسعار عربى يشتغل بدون إنترنت</title>
+<meta name="description" content="اعمل ملصقات باركود وأسعار لمنتجاتك واطبعها على ورق A٤ — استيراد من CSV، باركود EAN-13 و CODE128، بدون حساب وبدون إنترنت.">
+<meta name="theme-color" content="#0F2B46">
+<link rel="canonical" href="https://nxeg.github.io/barcode-labels/">
+<meta property="og:title" content="ملصقات باركود — ملصقات أسعار جاهزة للطباعة">
+<meta property="og:description" content="باركود EAN-13 و CODE128، استيراد CSV، وطباعة A٤. بدون حساب وبدون إنترنت.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="2" height="14" rx=".6"/><rect x="6" y="5" width="1" height="14" rx=".5"/><rect x="9" y="5" width="2.4" height="14" rx=".6"/><rect x="13.4" y="5" width="1" height="14" rx=".5"/><rect x="16" y="5" width="2.4" height="14" rx=".6"/><rect x="20" y="5" width="1.6" height="14" rx=".5"/></svg>
+    <div>
+      <h1>ملصقات باركود</h1>
+      <p class="sub">ملصقات أسعار وباركود جاهزة للطباعة — بدون حساب وبدون إنترنت</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel">
+    <h2 class="sec">المنتج</h2>
+    <div class="field">
+      <label for="pName">اسم المنتج</label>
+      <input id="pName" autocomplete="off" placeholder="مثال: تيشيرت قطن رجالى">
+    </div>
+
+    <div class="field two">
+      <div>
+        <label for="pBarcode">الباركود</label>
+        <input id="pBarcode" inputmode="numeric" autocomplete="off" placeholder="٢٠١٧٨٢٠٢٠١٧٨">
+      </div>
+      <div>
+        <label for="pType">نوع الباركود</label>
+        <select id="pType">
+          <option value="EAN13">EAN-13 (١٣ رقم)</option>
+          <option value="EAN8">EAN-8 (٨ أرقام)</option>
+          <option value="CODE128">CODE128 (أى كود)</option>
+        </select>
+      </div>
+    </div>
+    <button id="genBtn" type="button" class="ghost small">توليد باركود جديد</button>
+
+    <div class="field two">
+      <div>
+        <label for="pPrice">السعر (اختيارى)</label>
+        <input id="pPrice" inputmode="decimal" autocomplete="off" placeholder="١٢٥">
+      </div>
+      <div>
+        <label for="pQty">عدد الملصقات</label>
+        <input id="pQty" inputmode="numeric" value="١">
+      </div>
+    </div>
+
+    <div class="field two">
+      <div>
+        <label for="pSize">المقاس (اختيارى)</label>
+        <input id="pSize" autocomplete="off" placeholder="M">
+      </div>
+      <div>
+        <label for="pColor">اللون (اختيارى)</label>
+        <input id="pColor" autocomplete="off" placeholder="أبيض">
+      </div>
+    </div>
+
+    <button id="addBtn" type="button" class="primary wide">أضف الملصقات</button>
+    <div class="items" id="itemList"></div>
+
+    <h2 class="sec">مقاس الملصق</h2>
+    <div class="field">
+      <select id="labelSize" aria-label="مقاس الملصق">
+        <option value="50x30">٥٠ × ٣٠ مم</option>
+        <option value="40x25">٤٠ × ٢٥ مم</option>
+        <option value="58x40">٥٨ × ٤٠ مم</option>
+        <option value="70x36">٧٠ × ٣٦ مم</option>
+      </select>
+      <label class="guides"><input type="checkbox" id="guidesChk" checked> خطوط القص حوالين كل ملصق</label>
+      <p class="hint" id="perPageHint"></p>
+    </div>
+
+    <h2 class="sec">دفعة واحدة</h2>
+    <div class="row-btns">
+      <button id="csvBtn" type="button" class="ghost">استيراد CSV</button>
+      <input id="csvFile" type="file" accept=".csv,text/csv" hidden>
+      <button id="clearBtn" type="button" class="ghost danger">مسح الكل</button>
+    </div>
+    <p class="hint" id="hint">البيانات محفوظة على جهازك فقط.</p>
+
+    <details class="help">
+      <summary>إزاى أطبع صح؟</summary>
+      <p>فى نافذة الطباعة اختار <b>المقاس A٤</b>، و<b>الهوامش: بلا</b>، وشيل <b>رأس وتذييل الصفحة</b>، ومقياس الطباعة <b>١٠٠٪</b> (مش «ملاءمة الصفحة») — عشان مقاس الملصق يطلع بالملّى. بعد كده اختار «حفظ كـ PDF» أو اطبع على ورق لاصق.</p>
+    </details>
+  </section>
+
+  <section class="preview">
+    <div class="preview-bar">
+      <span>معاينة A٤</span>
+      <span id="count" class="count">٠ ملصق</span>
+    </div>
+    <div class="stage" id="stage"></div>
+    <button id="printBtn" type="button" class="primary wide print-btn">طباعة / حفظ PDF</button>
+    <p class="hint center" id="printHint">مفيش ملصقات لسه — أضف منتج أو استورد CSV.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <span>بياناتك على جهازك · <a href="privacy.html">الخصوصية</a> · <a href="licenses.html">الترخيص</a></span>
+</footer>
+
+<style id="pageSize">@page { size: A4 portrait; margin: 0; }</style>
+<script src="vendor/jsbarcode.min.js"></script>
+<script src="vendor/papaparse.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
