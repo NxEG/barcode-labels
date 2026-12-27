@@ -15,11 +15,13 @@ Copyright (c) 2026 NxEG
    المصدر: https://github.com/lindell/JsBarcode
    الترخيص: MIT License, Copyright (c) 2016 Johan Lindell
    الملف: vendor/jsbarcode.min.js (نسخة كما هى من npm، بدون تعديل)
+   نص الترخيص: vendor/LICENSE-jsbarcode.txt
 
 3) PapaParse 5.3.2 — قراءة ملفات CSV
    المصدر: https://github.com/mholt/PapaParse
    الترخيص: MIT License, Copyright (c) 2015 Matthew Holt
    الملف: vendor/papaparse.min.js (نسخة كما هى من npm، بدون تعديل)
+   نص الترخيص: vendor/LICENSE-papaparse.txt
 
 4) خط Cairo
    المصدر: https://github.com/google/fonts/tree/main/ofl/cairo
